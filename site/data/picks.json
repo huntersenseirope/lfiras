@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-13",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "JPM",
+    "XOM",
+    "KO",
+    "PG"
+  ],
+  "method": "max-sharpe",
+  "weights": {
+    "AAPL": 0.0,
+    "AMZN": 0.0,
+    "GOOGL": 0.0921,
+    "JPM": 0.1343,
+    "KO": 0.476,
+    "META": 0.0545,
+    "MSFT": 0.0,
+    "NVDA": 0.0935,
+    "PG": 0.0,
+    "XOM": 0.1496
+  },
+  "return": 0.249513,
+  "volatility": 0.120541,
+  "sharpe": 1.904
+}

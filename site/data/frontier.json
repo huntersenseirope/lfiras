@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-12-13",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "JPM",
+    "XOM",
+    "KO",
+    "PG"
+  ],
+  "curve": [
+    {
+      "volatility": 0.109221,
+      "return": 0.199041,
+      "sharpe": 1.6392
+    },
+    {
+      "volatility": 0.11466,
+      "return": 0.232702,
+      "sharpe": 1.8551
+    },
+    {
+      "volatility": 0.133682,
+      "return": 0.266364,
+      "sharpe": 1.8429
+    },
+    {
+      "volatility": 0.178277,
+      "return": 0.300026,
+      "sharpe": 1.5707
+    },
+    {
+      "volatility": 0.235495,
+      "return": 0.333687,
+      "sharpe": 1.332
+    },
+    {
+      "volatility": 0.299114,
+      "return": 0.367349,
+      "sharpe": 1.1613
+    },
+    {
+      "volatility": 0.365933,
+      "return": 0.401011,
+      "sharpe": 1.0412
+    },
+    {
+      "volatility": 0.436675,
+      "return": 0.434672,
+      "sharpe": 0.9496
+    },
+    {
+      "volatility": 0.517702,
+      "return": 0.468334,
+      "sharpe": 0.866
+    }
+  ],
+  "best": {
+    "volatility": 0.11466,
+    "return": 0.232702,
+    "sharpe": 1.8551
+  }
+}

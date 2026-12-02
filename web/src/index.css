@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-void: #04070c;
+  --bg-panel: #080e18;
+  --bg-well: #0c1422;
+  --bg-hover: #111c2e;
+  --border-hairline: #192638;
+  --border-strong: #2b405d;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-dim: rgba(34, 211, 238, 0.14);
+  --accent-violet: #a78bfa;
+  --accent-violet-dim: rgba(167, 139, 250, 0.14);
+  --text-primary: #e6edf7;
+  --text-secondary: #96a8c1;
+  --text-muted: #7489a6;
+  --gain: #34d399;
+  --loss: #fb7185;
+  --warn: #fbbf24;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Numeric tabular discipline */
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Terminal coordinate grid backdrop */
+.terminal-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(620px circle at 76% 24%, rgba(34, 211, 238, 0.085), transparent 62%),
+    radial-gradient(520px circle at 22% 16%, rgba(167, 139, 250, 0.065), transparent 58%);
+}
+
+/* Crisp panel frame */
+.term-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(230, 237, 247, 0.04);
+}
+
+.term-panel-accent {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(34, 211, 238, 0.16),
+    0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -100px;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: var(--accent-cyan);
+  color: var(--bg-void);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: 0.75rem;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, [tabindex="0"], input, select):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Tab underline via pseudo-element border (Forced Colors Mode safe) */
+.term-tab {
+  position: relative;
+  min-block-size: 38px;
+}
+
+.term-tab[aria-selected="true"] {
+  color: var(--accent-cyan);
+}
+
+.term-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  border-block-end: 2px solid var(--accent-cyan);
+}
+
+/* Marquee ticker tape — strictly single row across all widths & motion modes */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-viewport {
+  overflow: hidden;
+  min-width: 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 14px,
+    black calc(100% - 18px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 14px,
+    black calc(100% - 18px),
+    transparent 100%
+  );
+}
+
+.ticker-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  height: 100%;
+  animation: ticker-scroll 46s linear infinite;
+}
+
+.ticker-rail:hover .ticker-track,
+.ticker-rail:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    flex-wrap: nowrap;
+  }
+
+  .ticker-dup {
+    display: none;
+  }
+}
+
+/* Cursor blink */
+@keyframes blink-cursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink-cursor 1.1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink {
+    animation: none;
+  }
+}
+
+/* Progressive-enhancement native CSS scroll-driven entry reveals */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes section-reveal {
+      from {
+        opacity: 0.15;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: section-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+/* Responsive semantic table with sticky headers & container query stacked mode */
+.table-scroll-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.holdings-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.holdings-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--bg-well);
+}
+
+.holdings-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 660px) {
+  .holdings-table,
+  .holdings-table thead,
+  .holdings-table tbody,
+  .holdings-table tr,
+  .holdings-table th,
+  .holdings-table td {
+    display: block;
+  }
+
+  .holdings-table thead {
+    display: none;
+  }
+
+  .holdings-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    background-color: var(--bg-well);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .holdings-table tbody th[scope="row"] {
+    position: static;
+    background: transparent !important;
+    border-block-end: 1px solid var(--border-hairline);
+    padding-block-end: 0.5rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .holdings-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0 !important;
+    border: none !important;
+    text-align: right;
+  }
+
+  .holdings-table tbody td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: left;
+    margin-inline-end: 1rem;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c2c42;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b405d;
+}
+
+/* Forced Colors Mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  .term-panel,
+  .term-panel-accent {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .term-tab[aria-selected="true"]::after {
+    border-block-end: 3px solid Highlight;
+  }
+
+  .terminal-grid-bg,
+  .hero-atmosphere {
+    background-image: none;
+  }
+}
+
+/* Grid children must be allowed to shrink below their content intrinsic width. */
+.grid > * { min-width: 0; }

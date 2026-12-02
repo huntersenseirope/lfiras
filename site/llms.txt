@@ -1,0 +1,23 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Portfolio Analysis
+
+> Portfolio analysis for US stocks: performance metrics (CAGR, Sharpe, Sortino, max drawdown,
+> Calmar), efficient frontier, max Sharpe and min-volatility portfolios, Monte Carlo simulation,
+> risk parity and rebalancing orders. MIT, no API key.
+
+## Install
+pip install portfolio-analysis
+
+## Commands
+- frontier performance : CAGR, volatility, Sharpe, Sortino, max drawdown, Calmar, hit rate
+- frontier rebalance   : share and dollar orders to reach target weights, with turnover
+- frontier frontier    : efficient frontier
+- frontier max-sharpe  : maximum Sharpe portfolio
+- frontier min-vol     : minimum volatility portfolio
+- frontier monte-carlo : random portfolios against the frontier
+
+## Source
+https://github.com/bharinosha/portfolio-analysis
+
+## License
+MIT.

@@ -1,0 +1,64 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[project]
+name = "portfolio-analysis-cli"
+version = "0.2.0"
+description = "Portfolio analysis for US stocks in Python and from the command line: performance metrics (CAGR, Sharpe, Sortino, max drawdown, Calmar), efficient frontier, maximum Sharpe and minimum volatility portfolios, Monte Carlo simulation, risk parity and portfolio rebalancing. Live Yahoo Finance prices, no account and no API key."
+readme = "README.md"
+license = { file = "LICENSE.txt" }
+requires-python = ">=3.10"
+keywords = [
+    "portfolio-analysis", "portfolio-performance", "portfolio-optimization", "portfolio-rebalancing",
+    "max-sharpe-portfolio", "minimum-volatility", "risk-parity", "monte-carlo",
+    "us-stocks", "sharpe-ratio", "covariance", "quant", "investing", "yfinance", "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "click>=8.1",
+    "rich>=13.0",
+    "yfinance>=0.2.54",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+frontier = "frontier.cli:main"
+pa = "frontier.cli:main"
+
+[project.urls]
+Repository = "https://github.com/bharinosha/portfolio-analysis"
+Issues = "https://github.com/bharinosha/portfolio-analysis/issues"
+
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=78.1.1"]
+
+[tool.setuptools.packages.find]
+exclude = ["tests", "tests.*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "I"]

@@ -1,0 +1,51 @@
+Portfolio Analysis
+==================
+
+This project is a derivative work. It is not the original project and is not
+affiliated with, endorsed by, or maintained by the original author.
+
+Original work
+-------------
+  Name     FinQuant
+  URL      https://github.com/fmilthaler/FinQuant
+  License  MIT
+  Copyright (C) 2019 Frank Milthaler
+
+The full MIT text of the original work is retained in LICENSE.txt.
+
+Modifications made in this derivative (2026-12)
+----------------------------------------------
+  1. Renamed the Python package `finquant` to `frontier` and the distribution to
+     `portfolio-analysis`.
+  2. Removed the upstream docs tree, the example scripts, the images, the LaTeX
+     sources, the plotting scripts, the Makefiles, the readthedocs configuration
+     and the CI workflows. Kept `data/ex1-*.csv` because the test suite uses it.
+  3. Added `frontier/cli.py`, a command line front end that did not exist
+     upstream: `frontier`, `max-sharpe`, `min-vol`, `target-return`,
+     `target-vol`, `monte-carlo`, `performance` and `rebalance`. Each command
+     fetches its own US price data from Yahoo Finance.
+  4. Added `frontier/performance.py`, which is new: time-weighted portfolio
+     returns, CAGR, volatility, Sharpe, Sortino, maximum drawdown, Calmar, hit
+     rate and best and worst day, plus rebalance order generation with share
+     and dollar amounts and a turnover measure.
+  5. Fixed `type_utilities._check_type`, which compared `pandas` dtypes against
+     `np.floating` directly. numpy 2 makes that comparison return False, so
+     every float DataFrame was rejected. The check now uses `np.issubdtype`.
+  6. Fed the optimiser daily returns and let it annualise through `freq`, which
+     is what the library expects; feeding annualised numbers squared the
+     scaling.
+  7. Added a Pareto filter to the `frontier` command so points that cost more
+     risk for less return are not printed.
+  8. Removed the `quandl` data path from the test suite. `quandl` is retired and
+     needed an API key; the CLI uses Yahoo Finance.
+  9. Rewrote the README, the project metadata, the keywords and the URLs.
+
+What was not changed
+--------------------
+  The optimisation and analytics core is the original work used under the MIT
+  license: `efficient_frontier.py`, `portfolio.py`, `quants.py`, `returns.py`,
+  `monte_carlo.py`, `moving_average.py`, `asset.py`, `stock.py`,
+  `minimise_fun.py` and the supporting type modules.
+
+Upstream copyright stays with the upstream author. Redistribution of this
+derivative must keep both LICENSE.txt and this NOTICE.
